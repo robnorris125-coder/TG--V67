@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TennisGrowth V67 Adaptive Opportunity Radar</title>
+<style>
+:root{--bg:#061522;--panel:#0a1d2c;--line:#28495e;--text:#f6f8fa;--muted:#a9bdc9;--lime:#d6ff18;--blue:#1f86d7;--green:#2cb36f;--amber:#ffb800;--purple:#9d55d7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#061522,#071a28);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:#061522;border-right:1px solid #17364a;padding:22px 16px;position:sticky;top:0;height:100vh}
+.logo{font-weight:950;font-size:24px;line-height:.95}.logo span{color:var(--lime)}.strap{font-size:10px;color:#d5dde2;margin:12px 0 26px}.nav button{width:100%;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;color:#eaf0f3;margin:3px 0}.nav button.active{background:#1b3028;border-left:3px solid var(--lime);color:var(--lime)}
+.main{padding:24px;max-width:1200px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.muted{color:var(--muted)}.hero,.card{background:#081c2b;border:1px solid #24465b;border-radius:15px}.hero{padding:22px;margin-bottom:16px;background:linear-gradient(135deg,#0a2a42,#081827)}.hero h1{font-size:30px;margin:5px 0 8px}.hero p{max-width:830px;line-height:1.55}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.1em;color:#9ab0bd}.card{padding:18px;margin-bottom:14px}
+.rolegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.rolebtn{border:1px solid #31566b;background:#0b2233;color:white;border-radius:12px;padding:14px;text-align:left;cursor:pointer;min-height:118px}.rolebtn.active{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset;background:#142b31}.rolebtn strong{display:block;margin-bottom:6px}.rolebtn span{font-size:11px;color:#adc0ca;line-height:1.4}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:4px}label{display:block;font-size:12px;font-weight:900;margin-bottom:5px}input,select,textarea{width:100%;background:#061725;color:white;border:1px solid #45677a;border-radius:9px;padding:10px}textarea{min-height:100px;resize:vertical}.hint{font-size:11px;color:#9eb3bf;margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn,.mic{border:0;border-radius:9px;padding:10px 13px;font-weight:900;cursor:pointer}.primary{background:var(--lime);color:#061522}.secondary{background:#153247;color:white;border:1px solid #355b70}.mic{background:#12344b;color:white;border:1px solid #52768a}.mic.live{background:#95ad00;color:#071522}.status{font-size:11px;color:#a8bac5;margin-top:7px}
+.stepbar{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.step{padding:7px 10px;border-radius:999px;background:#10283a;border:1px solid #31566b;color:#91a9b7;font-size:11px;font-weight:900}.step.on{background:var(--lime);color:#061522;border-color:var(--lime)}
+.hidden{display:none!important}.opps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.opp{background:#0a1d2c;border:1px solid #294d63;border-radius:14px;padding:16px}.opp.high{border-top:4px solid var(--lime)}.opp.med{border-top:4px solid var(--blue)}.opp.low{border-top:4px solid var(--purple)}.rank{font-size:11px;font-weight:900;color:#a9bdc9}.opp h3{margin:5px 0 7px}.metric{font-size:22px;font-weight:950;color:var(--lime)}.calc{background:#0b2334;border:1px solid #2c5067;border-radius:10px;padding:12px;margin-top:10px}.calc strong{color:var(--lime)}.warning{border-left:5px solid var(--amber);background:#2d2813;color:#f0dc99;border-radius:12px;padding:12px}
+.rolehead{display:flex;justify-content:space-between;gap:12px;align-items:center}.badge{display:inline-block;padding:5px 8px;border-radius:999px;background:#153247;font-size:11px;font-weight:900}
+@media(max-width:1000px){.rolegrid{grid-template-columns:repeat(2,1fr)}.fields,.opps{grid-template-columns:1fr}}@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:14px}.rolegrid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="logo">TENNIS<br>GROWTH<span>OS</span></div><div class="strap">STRATEGY. PEOPLE. PERFORMANCE.</div>
+<nav class="nav">
+<button>⌂ &nbsp; Home</button>
+<button>? &nbsp; Solve a Problem</button>
+<button class="active">◎ &nbsp; Find Opportunities</button>
+<button>▣ &nbsp; Review My Business</button>
+<button>☑ &nbsp; Build My Plan</button>
+<button>↗ &nbsp; My Progress</button>
+</nav>
+</aside>
+
+<main class="main">
+<div class="top"><div><h2 style="margin:0">Find Opportunities</h2><div class="muted">Adaptive Opportunity Radar V2</div></div><button class="btn secondary" onclick="location.reload()">Start again</button></div>
+
+<section class="hero">
+<div class="eyebrow">TENNISGROWTH OPPORTUNITY RADAR</div>
+<h1>Find opportunities relevant to your role</h1>
+<p>TennisGrowth changes the questions depending on who you are and what you control. A coach, Head Coach, business owner, venue manager and committee member should not be asked the same things or receive the same recommendations.</p>
+</section>
+
+<div class="stepbar"><span id="st1" class="step on">1. Choose role</span><span id="st2" class="step">2. Relevant business data</span><span id="st3" class="step">3. Opportunities</span><span id="st4" class="step">4. Build action</span></div>
+
+<section id="roleStage" class="card">
+<div class="eyebrow">WHO ARE YOU?</div>
+<h3>Choose the role that best matches your responsibility</h3>
+<div class="rolegrid">
+<button class="rolebtn" data-role="coach"><strong>Independent Coach</strong><span>Income, hours, clients, pricing, private coaching, referrals and workload.</span></button>
+<button class="rolebtn" data-role="head"><strong>Head Coach / Director</strong><span>Programme, retention, progression, team capacity, courts and growth.</span></button>
+<button class="rolebtn" data-role="owner"><strong>Business Owner / Operator</strong><span>Revenue, margins, venues, managers, staffing leverage and scalability.</span></button>
+<button class="rolebtn" data-role="manager"><strong>Club / Venue Manager</strong><span>Membership, court use, customer experience, programme participation and facilities.</span></button>
+<button class="rolebtn" data-role="committee"><strong>Chair / Committee</strong><span>Membership, strategic priorities, court use, coaching contribution and governance.</span></button>
+</div>
+</section>
+
+<section id="dataStage" class="hidden">
+<div class="card rolehead"><div><span class="badge" id="roleBadge"></span><h3 id="roleTitle" style="margin:7px 0 0"></h3></div><button class="btn secondary" onclick="backToRoles()">Change role</button></div>
+<div class="card">
+<div id="dynamicFields" class="fields"></div>
+<div class="field" style="margin-top:12px"><label>Anything else TennisGrowth should consider?</label><textarea id="context" placeholder="Add any goals, constraints, waiting lists, staffing issues, programme gaps, committee priorities or other relevant context."></textarea><div class="actions"><button class="mic" data-target="context">🎙 Speak</button></div><div id="contextStatus" class="status">Microphone ready.</div></div>
+<div class="actions"><button class="btn primary" onclick="analyse()">Run Opportunity Radar</button></div>
+</div>
+<div class="warning">TennisGrowth only analyses opportunities that are relevant to the role you selected. It should not recommend actions outside your control without flagging that another decision-maker is needed.</div>
+</section>
+
+<section id="resultsStage" class="hidden">
+<div class="card"><div class="eyebrow">OPPORTUNITY RADAR</div><h2>Your strongest opportunities</h2><p id="resultIntro" class="muted"></p></div>
+<div id="opps" class="opps"></div>
+<div class="card" style="margin-top:14px"><h3>What next?</h3><div class="actions"><button class="btn primary">Turn an opportunity into My Plan</button><button class="btn secondary" onclick="editData()">Edit information</button></div></div>
+</section>
+</main>
+</div>
+
+<script>
+let role=null;
+const configs={
+coach:{
+title:"Independent Coach Opportunity Review",
+fields:[
+["weeklyHours","Weekly coaching hours","number","e.g. 18"],
+["targetHours","Target weekly coaching hours","number","e.g. 25"],
+["privateClients","Current private lesson clients","number","e.g. 14"],
+["groupClients","Current group coaching clients","number","e.g. 45"],
+["hourlyRate","Average hourly coaching rate (£)","number","e.g. 35"],
+["availableHours","Additional hours you could realistically coach","number","e.g. 8"],
+["inactive","Previous/inactive customers you can contact","number","e.g. 120"],
+["referrals","Approximate monthly referrals","number","e.g. 2"]
+]},
+head:{
+title:"Head Coach / Director Opportunity Review",
+fields:[
+["active","Active coaching customers","number","e.g. 320"],
+["inactive","Inactive / previous contacts","number","e.g. 900"],
+["retention","Estimated retention %","number","e.g. 72"],
+["capacity","Total weekly group spaces","number","e.g. 180"],
+["filled","Weekly group spaces filled","number","e.g. 130"],
+["peak","Peak court utilisation %","number","e.g. 95"],
+["offpeak","Off-peak court utilisation %","number","e.g. 25"],
+["entry","Junior entry-stage players","number","e.g. 40"],
+["nextStage","Next-stage junior players","number","e.g. 18"],
+["coaches","Coaches currently available","number","e.g. 3"],
+["coachNeed","Additional coaching hours needed weekly","number","e.g. 10"]
+]},
+owner:{
+title:"Business Owner / Operator Opportunity Review",
+fields:[
+["revenue","Annual coaching/business revenue (£)","number","e.g. 180000"],
+["profit","Estimated annual operating profit (£)","number","e.g. 45000"],
+["venues","Number of venues","number","e.g. 4"],
+["active","Active customers","number","e.g. 850"],
+["inactive","Inactive / previous contacts","number","e.g. 2400"],
+["retention","Estimated retention %","number","e.g. 70"],
+["staff","Coaches / staff across the business","number","e.g. 12"],
+["ownerHours","Your own weekly delivery/operating hours","number","e.g. 35"],
+["capacity","Total weekly programme spaces","number","e.g. 650"],
+["filled","Weekly programme spaces filled","number","e.g. 470"]
+]},
+manager:{
+title:"Club / Venue Manager Opportunity Review",
+fields:[
+["members","Total club members","number","e.g. 450"],
+["coachingMembers","Members in coaching","number","e.g. 120"],
+["nonMemberCoaching","Non-members in coaching","number","e.g. 65"],
+["newMembersFromCoaching","New members from coaching last 12 months","number","e.g. 22"],
+["peak","Peak court utilisation %","number","e.g. 90"],
+["offpeak","Off-peak court utilisation %","number","e.g. 30"],
+["retention","Membership retention %","number","e.g. 82"],
+["complaints","Customer/member complaints last 3 months","number","e.g. 4"]
+]},
+committee:{
+title:"Chair / Committee Opportunity Review",
+fields:[
+["members","Total members","number","e.g. 500"],
+["memberGrowth","Membership growth/decline % last 12 months","number","e.g. -4"],
+["retention","Membership retention %","number","e.g. 80"],
+["peak","Peak court utilisation %","number","e.g. 95"],
+["offpeak","Off-peak court utilisation %","number","e.g. 28"],
+["coachingParticipants","People in club coaching programme","number","e.g. 180"],
+["newMembersFromCoaching","New members generated from coaching last 12 months","number","e.g. 25"],
+["volunteers","Active committee/volunteer contributors","number","e.g. 9"]
+]}
+};
+
+document.querySelectorAll(".rolebtn").forEach(b=>b.onclick=()=>selectRole(b.dataset.role,b));
+function selectRole(r,b){
+ role=r;document.querySelectorAll(".rolebtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ renderFields();
+ document.getElementById("roleStage").classList.add("hidden");document.getElementById("dataStage").classList.remove("hidden");
+ document.getElementById("st1").classList.remove("on");document.getElementById("st2").classList.add("on");window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderFields(){
+ const c=configs[role];document.getElementById("roleBadge").textContent=role.toUpperCase();document.getElementById("roleTitle").textContent=c.title;
+ const wrap=document.getElementById("dynamicFields");wrap.innerHTML="";
+ c.fields.forEach(([id,label,type,ph])=>{
+  const d=document.createElement("div");d.className="field";d.innerHTML=`<label>${label}</label><input id="${id}" type="${type}" min="0" placeholder="${ph}">`;wrap.appendChild(d);
+ });
+}
+function backToRoles(){document.getElementById("dataStage").classList.add("hidden");document.getElementById("roleStage").classList.remove("hidden");document.getElementById("st2").classList.remove("on");document.getElementById("st1").classList.add("on")}
+function num(id){const e=document.getElementById(id);if(!e)return null;const x=parseFloat(e.value);return isFinite(x)?x:null}
+function money(n){return new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:0}).format(n)}
+function add(list,title,type,score,metric,why,next,calc=""){list.push({title,type,score,metric,why,next,calc})}
+function analyse(){
+ const list=[];
+ if(role==="coach"){
+   const h=num("weeklyHours"),target=num("targetHours"),avail=num("availableHours"),priv=num("privateClients"),group=num("groupClients"),inactive=num("inactive"),rate=num("hourlyRate"),refs=num("referrals");
+   if(h!==null&&target!==null&&target>h) add(list,"Coaching Hours Growth","Income",85,`${target-h} hour weekly gap`,`You want to move from ${h} to ${target} weekly hours.`,"Identify which hours can realistically be created through existing demand, private lessons or programme work.",rate!==null?`At ${money(rate)} per hour, ${target-h} additional hours would represent up to ${money((target-h)*rate)} additional weekly gross coaching income before costs.`:"");
+   if(inactive!==null&&inactive>20) add(list,"Client Reactivation","Growth",78,`${inactive} previous contacts`,`You already have a warm audience who know you.`,"Segment former clients and test a personal reactivation message.");
+   if(priv!==null&&group!==null&&group>0&&priv/group<0.35) add(list,"Private Lesson Conversion","Coaching",68,`${priv} private vs ${group} group clients`,`A proportion of suitable group clients may value individual coaching.`,"Check genuine demand and available court/time capacity before promoting private lessons.");
+   if(refs!==null&&refs<3) add(list,"Referral Engine","Acquisition",58,`${refs} monthly referrals`,`Word-of-mouth may be under-structured.`,"Create a simple referral prompt for satisfied clients rather than relying on passive recommendations.");
+   if(avail!==null&&avail<3) add(list,"Capacity Constraint","Workload",72,`${avail} spare hours`,`Your main constraint may be time rather than demand.`,"Prioritise pricing, product mix and leverage before trying to add more clients.");
+ }
+ if(role==="head"){
+   const active=num("active"),inactive=num("inactive"),ret=num("retention"),cap=num("capacity"),filled=num("filled"),peak=num("peak"),off=num("offpeak"),entry=num("entry"),next=num("nextStage"),coaches=num("coaches"),need=num("coachNeed");
+   if(inactive!==null&&active!==null&&inactive>active) add(list,"Database Reactivation","Growth",88,`${inactive} inactive contacts`,`Your historic audience is larger than your active base.`,"Segment and test a targeted reactivation campaign.");
+   if(ret!==null&&ret<80) add(list,"Retention Improvement","Retention",92,`${ret}% retention`,`Retention is below a strong target range and should be diagnosed before more acquisition.`,"Find whether loss occurs after joining, at renewal or at progression.");
+   if(cap!==null&&filled!==null&&cap>filled) add(list,"Unused Programme Capacity","Capacity",76,`${Math.round(filled/cap*100)}% utilisation`,`There are unfilled places in the current programme.`,"Identify which groups carry the spare capacity and whether the cause is demand, level, time or awareness.");
+   if(peak!==null&&off!==null&&peak-off>30) add(list,"Off-Peak Court Opportunity","Facilities",74,`${peak-off} point utilisation gap`,`Court pressure appears time-specific rather than total-capacity specific.`,"Test products suited to off-peak customer segments.");
+   if(entry!==null&&next!==null&&entry>0&&next/entry<.7) add(list,"Junior Progression Gap","Progression",84,`${Math.round(next/entry*100)}% next-stage ratio`,`There is a material reduction between adjacent programme stages.`,"Check cohort movement, next-stage capacity, timetable and communication.");
+   if(need!==null&&need>0) add(list,"Coaching Capacity / Recruitment","Team",80,`${need} hours weekly need`,`The programme has a delivery capacity requirement.`,"Define the actual role, guaranteed hours, qualification and growth potential before recruiting.");
+ }
+ if(role==="owner"){
+   const rev=num("revenue"),profit=num("profit"),venues=num("venues"),active=num("active"),inactive=num("inactive"),ret=num("retention"),staff=num("staff"),ownerHours=num("ownerHours"),cap=num("capacity"),filled=num("filled");
+   if(rev!==null&&profit!==null&&rev>0&&profit/rev<.2) add(list,"Margin Improvement","Profitability",90,`${Math.round(profit/rev*100)}% operating margin`,`Revenue may be growing without enough profit conversion.`,"Break down venue, programme and staffing contribution before chasing more revenue.");
+   if(inactive!==null&&active!==null&&inactive>active) add(list,"Business-Wide Reactivation","Growth",86,`${inactive} inactive contacts`,`The historic database is materially larger than the active customer base.`,"Segment by venue, programme and recency, then test reactivation.");
+   if(ret!==null&&ret<80) add(list,"Retention Across the Business","Retention",88,`${ret}% retention`,`Improving retention may create more value than additional acquisition.`,"Compare retention by venue and programme to find where leakage is concentrated.");
+   if(cap!==null&&filled!==null&&cap>filled) add(list,"Unused Business Capacity","Capacity",80,`${Math.round(filled/cap*100)}% utilisation`,`Available programme capacity exists across the operation.`,"Find which venue and time periods carry the spare capacity.");
+   if(ownerHours!==null&&ownerHours>30) add(list,"Owner Dependency","Scalability",83,`${ownerHours} owner hours/week`,`The business may still depend heavily on your own delivery or operations.`,"Identify work that can be delegated, systemised or transferred to managers/coaches.");
+   if(venues!==null&&venues>1) add(list,"Site-to-Site Performance Gap","Multi-site",75,`${venues} venues`,`Multi-site businesses often hide underperformance inside averages.`,"Compare revenue, retention, utilisation and staffing by venue rather than only company totals.");
+ }
+ if(role==="manager"){
+   const members=num("members"),coachMem=num("coachingMembers"),nonmem=num("nonMemberCoaching"),newFromCoach=num("newMembersFromCoaching"),peak=num("peak"),off=num("offpeak"),ret=num("retention"),complaints=num("complaints");
+   if(nonmem!==null&&newFromCoach!==null&&nonmem>0) add(list,"Coaching-to-Membership Conversion","Membership",88,`${newFromCoach} new members from coaching`,`Coaching is acting as an acquisition channel for the club.`,"Track conversion rate and create a clearer membership pathway for suitable non-member participants.");
+   if(peak!==null&&off!==null&&peak-off>30) add(list,"Off-Peak Facility Use","Facilities",82,`${peak-off} point utilisation gap`,`The venue has unused off-peak capacity.`,"Develop off-peak products before adding pressure to peak courts.");
+   if(ret!==null&&ret<85) add(list,"Member Retention","Retention",84,`${ret}% member retention`,`Member loss may be a bigger opportunity than acquisition.`,"Identify which segments are leaving and why.");
+   if(coachMem!==null&&members!==null&&members>0&&coachMem/members<.25) add(list,"Coaching Participation","Engagement",68,`${Math.round(coachMem/members*100)}% of members in coaching`,`A relatively small share of members currently engage with coaching.`,"Check demand, awareness, timetable and suitable products for under-engaged member segments.");
+   if(complaints!==null&&complaints>5) add(list,"Customer Experience Review","Experience",72,`${complaints} recent complaints`,`Repeated complaints can signal an operational or communication issue.`,"Group complaints by theme and identify root causes rather than handling each in isolation.");
+ }
+ if(role==="committee"){
+   const members=num("members"),growth=num("memberGrowth"),ret=num("retention"),peak=num("peak"),off=num("offpeak"),coaching=num("coachingParticipants"),newFromCoach=num("newMembersFromCoaching"),vol=num("volunteers");
+   if(growth!==null&&growth<0) add(list,"Membership Growth Recovery","Membership",90,`${growth}% membership change`,`Membership has declined over the last 12 months.`,"Separate acquisition from retention and identify which member segments are changing.");
+   if(ret!==null&&ret<85) add(list,"Membership Retention","Retention",86,`${ret}% retention`,`Retention may be a strategic priority for the club.`,"Understand why members leave before increasing acquisition spend.");
+   if(peak!==null&&off!==null&&peak-off>30) add(list,"Court Utilisation Balance","Facilities",80,`${peak-off} point utilisation gap`,`The court issue appears to be timing rather than total supply.`,"Explore products and access policies that improve off-peak use without harming member experience.");
+   if(coaching!==null&&newFromCoach!==null&&coaching>0) add(list,"Coaching Contribution to Membership","Strategy",84,`${newFromCoach} new members from coaching`,`The coaching programme may be contributing more to membership growth than the committee currently measures.`,"Track non-member coaching participation and conversion into membership.");
+   if(vol!==null&&vol<6) add(list,"Volunteer / Committee Capacity","Governance",70,`${vol} active contributors`,`Limited volunteer capacity can restrict execution even when strategy is clear.`,"Prioritise fewer initiatives and clarify ownership rather than expanding the workload.");
+ }
+ list.sort((a,b)=>b.score-a.score);
+ renderResults(list);
+}
+function renderResults(list){
+ document.getElementById("dataStage").classList.add("hidden");document.getElementById("resultsStage").classList.remove("hidden");
+ document.getElementById("st2").classList.remove("on");document.getElementById("st3").classList.add("on");
+ document.getElementById("resultIntro").textContent=`These recommendations are based on the ${configs[role].title.toLowerCase()} and only use the information you supplied.`;
+ const wrap=document.getElementById("opps");wrap.innerHTML="";
+ if(!list.length){wrap.innerHTML='<div class="card"><h3>Not enough evidence yet</h3><p class="muted">Add more relevant information before TennisGrowth tries to rank opportunities.</p></div>';return}
+ list.slice(0,6).forEach((o,i)=>{
+   const cls=o.score>=80?"high":o.score>=65?"med":"low";
+   const el=document.createElement("article");el.className="opp "+cls;
+   el.innerHTML=`<div class="rank">#${i+1} · ${o.type} · Opportunity strength ${o.score}/100</div><h3>${o.title}</h3><div class="metric">${o.metric}</div><p><strong>Why it matters:</strong> ${o.why}</p><p><strong>Recommended next investigation:</strong> ${o.next}</p>${o.calc?`<div class="calc"><strong>Illustrative calculation</strong><br>${o.calc}</div>`:""}<div class="actions"><button class="btn primary">Explore opportunity</button><button class="btn secondary">Add to My Plan</button></div>`;
+   wrap.appendChild(el);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function editData(){document.getElementById("resultsStage").classList.add("hidden");document.getElementById("dataStage").classList.remove("hidden");document.getElementById("st3").classList.remove("on");document.getElementById("st2").classList.add("on")}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-target]");if(!b)return;
+ const target=document.getElementById(b.dataset.target),status=document.getElementById(b.dataset.target+"Status");
+ if(rec){try{rec.stop()}catch(err){};return}
+ if(!SR){status.textContent="Voice recognition is not supported in this browser.";return}
+ rec=new SR();rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;let finalText=target.value.trim();
+ rec.onstart=()=>{b.classList.add("live");b.textContent="■ Stop speaking";status.textContent="Listening…"};
+ rec.onresult=ev=>{let inter="";for(let i=ev.resultIndex;i<ev.results.length;i++){let t=ev.results[i][0].transcript.trim();if(ev.results[i].isFinal)finalText+=(finalText?" ":"")+t;else inter+=(inter?" ":"")+t}target.value=(finalText+(inter?" "+inter:"")).trim()};
+ rec.onend=()=>{b.classList.remove("live");b.textContent="🎙 Speak";status.textContent="Speaking stopped. Review or edit the wording.";rec=null};
+ rec.start();
+});
+</script>
+</body></html>
